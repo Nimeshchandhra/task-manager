@@ -3,5 +3,17 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
- plugins:[react(),tailwindcss()]
+ plugins:[react(),tailwindcss()],
+ server:{
+  host:"0.0.0.0",
+  allowedHosts:[
+   process.env.VITE_ALLOWED_HOST
+  ]
+ },
+ preview:{
+  host:"0.0.0.0",
+  allowedHosts:[
+   process.env.VITE_ALLOWED_HOST
+  ]
+ }
 });
